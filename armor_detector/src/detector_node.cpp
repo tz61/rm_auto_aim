@@ -1,7 +1,6 @@
 // Copyright 2022 Chen Jun
 // Licensed under the MIT License.
 
-#include <cv_bridge/cv_bridge.h>
 #include <rmw/qos_profiles.h>
 #include <tf2/LinearMath/Matrix3x3.h>
 #include <tf2/convert.h>
@@ -13,7 +12,12 @@
 #include <rclcpp/duration.hpp>
 #include <rclcpp/qos.hpp>
 #include <tf2_geometry_msgs/tf2_geometry_msgs.hpp>
-
+#include <rclcpp/version.h>
+#if RCLCPP_VERSION_MAJOR >= 28
+#include <cv_bridge/cv_bridge.hpp>
+#else
+#include <cv_bridge/cv_bridge.h>
+#endif
 // STD
 #include <algorithm>
 #include <map>
